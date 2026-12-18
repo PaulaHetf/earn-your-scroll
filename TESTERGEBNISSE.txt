@@ -1,0 +1,5 @@
+Earn Your Scroll – Teststand
+- 7 automatisierte Node.js-Tests bestanden: lokaler Datumswechsel, Fortschritt/Serie, vollständige Wiederholungszyklen beider Übungen, kontinuierlicher Plank und Reset, iOS-URL, synthetische zulässige/ungültige Positionen.
+- JavaScript-Syntax und Manifest-JSON geprüft.
+- CDN-JavaScript und Modell-URL per HTTP-Aufruf erreichbar.
+- Chromium-Integrationstest konnte in der bereitgestellten Umgebung nicht gestartet werden (Chromium-Binärdatei fehlt). Keine tatsächliche iPhone-, Kamera- oder Kurzbefehle-Ausführung verifiziert. Die Winkelgrenzen sind Heuristiken und müssen vor zuverlässiger Nutzung am eigenen Kamerasetup erprobt werden.
