@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141218"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Earn Your Scroll</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<header><div class="brand"><img src="./icon-192.png" alt="" width="42" height="42"><span>earn your<br><b>scroll.</b></span></div><div class="streak"><span>🔥</span><strong id="streak">0</strong><small> Tage Serie</small></div></header>
+<section class="hero"><p class="date" id="date"></p><h1>Guten Morgen,<br><em>Paula.</em></h1><p>Erst Bewegung. Dann Social Media.</p></section>
+<section class="summary"><div><span class="dot" id="dot"></span><strong id="status">Workout offen</strong><p id="statusDetail">Heute: 3 Übungen</p></div><div class="ring" id="ring"><span id="percent">0%</span></div></section>
+<div class="section-head"><h2>Deine Challenge</h2><span id="steps">0 von 3 erledigt</span></div>
+<section class="exercises" id="exercises"></section>
+<section class="camera-card" id="cameraCard">
+<div class="section-head"><h2 id="cameraTitle">Bewegungserkennung</h2><span id="liveBadge" class="live" hidden>● LIVE</span></div>
+<div class="camera" id="camera"><video id="video" playsinline muted></video><canvas id="canvas"></canvas><div class="placeholder" id="placeholder"><span class="camera-icon">◎</span><strong>Dein Workout beginnt hier</strong><small>Handy seitlich aufstellen, ganzen Körper zeigen.</small></div></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite">Die Kamera wird erst beim Start aktiviert.</div>
+<p class="instruction" id="instruction"></p>
+<button class="primary" id="start">Workout starten</button><button class="secondary" id="stop" hidden>Kamera stoppen</button>
+<small class="privacy">Kameraauswertung nur auf diesem Gerät. Keine Aufnahme, kein Upload.</small>
+</section>
+<section class="unlock" id="unlock"><div class="section-head"><h2>Social Media</h2><span id="lockText">Umleitung aktivierbar</span></div><div class="apps"><div><span class="app wa">W</span>WhatsApp</div><div><span class="app ig">◎</span>Instagram</div><div><span class="app sc">S</span>Snapchat</div></div><p id="unlockInfo">Nach dem Workout kannst du die Freigabe an deinen iPhone-Kurzbefehl übertragen.</p><a id="transfer" class="primary transfer" hidden>Heute freigeben</a><p class="tiny">Keine echte iOS-App-Sperre. Die Umleitung funktioniert erst nach Einrichtung der Kurzbefehle.</p></section>
+<details id="emergency" style="border-color:#714755">
+  <summary style="color:#ffb1bd">Notfall-Skip · WhatsApp</summary>
+  <p>Du musst dringend eine Nachricht lesen oder senden? WhatsApp wird für zehn Minuten von der Umleitung ausgenommen. Instagram und Snapchat bleiben unverändert.</p>
+  <p>Dein Workout und deine Erfolgsserie werden nicht als abgeschlossen gewertet. Nach Ablauf greift die Kontrolle beim nächsten Öffnen von WhatsApp wieder.</p>
+  <a id="emergency-link" class="secondary" style="border:1px solid #d28596;color:#ffb1bd;background:#34232e;text-decoration:none" href="shortcuts://run-shortcut?name=EYS%20Notfall">WhatsApp für 10 Minuten freigeben</a>
+  <p class="tiny">Nur auf dem iPhone mit dem eingerichteten Kurzbefehl EYS Notfall.</p>
+</details>
+<details><summary>Einrichtung & Hilfe</summary><p>Unter iOS: In Safari öffnen, Teilen → Zum Home-Bildschirm → Als Web-App öffnen. Für die automatische Umleitung benötigst du die Kurzbefehle aus der Anleitung. Die Freigabe wird nach dem Training per Knopfdruck übertragen.</p><p>Bei Kameraproblemen: HTTPS verwenden, Kamerazugriff erlauben, gutes Licht und seitliche Ganzkörperansicht wählen. Beim Plank pausieren Unterbrechungen den Timer. Die gezählten Sekunden bleiben für heute gespeichert.</p><p>Fortschritt wird auf diesem Gerät gespeichert. Safari und die Home-Bildschirm-App können getrennte Speicher haben; bleibe möglichst bei einer Variante.</p><a href="./ANLEITUNG.html" target="_blank" rel="noopener">Vollständige Anleitung öffnen</a></details>
+<footer>Earn Your Scroll · Für Paula</footer>
+</main><script type="module" src="./app.js?v=3"></script>
+</body></html>

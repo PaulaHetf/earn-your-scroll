@@ -1,0 +1,158 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Earn Your Scroll – Anleitung</title><style>body{background:#141218;color:#f6f0f8;font:16px/1.65 system-ui,sans-serif;margin:0}main{max-width:760px;padding:24px;margin:auto}h1,h2,h3{color:#ffa8d0;line-height:1.2}h1{font-size:2.1rem}h2{border-top:1px solid #443549;padding-top:22px;margin-top:35px}code,pre{background:#2c2431;color:#ffd2e7;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}pre{padding:15px;white-space:pre-wrap}a{color:#ffa8d0}li{margin:8px 0}strong{color:#fff}@media print{body{background:white;color:black}h1,h2,h3,strong{color:#48243f}code,pre{background:#eee;color:black}}</style></head><body><main><a href="./">← Zur App</a>
+<h1>Earn Your Scroll – Anleitung für Paula</h1>
+<p>Kostenlose PWA (Progressive Web App) für iPhone und Windows. Keine Installation von Python, Node.js oder Xcode nötig. Die App erkennt Bewegungen über MediaPipe im Browser. Sie zählt vollständige Sit-up- und Liegestütz-Zyklen und einen zusammenhängenden 60-Sekunden-Unterarmstütz. Das ist eine Selbstdisziplin-Hilfe, keine echte iOS-Bildschirmzeitsperre.</p>
+<h2>1. GitHub Pages einrichten (Windows)</h2>
+<ol>
+<li>ZIP entpacken. Öffne github.com im Browser und melde dich mit deinem GitHub-Konto an.</li>
+<li>Oben rechts auf + → New repository. Repository name: <code>earn-your-scroll</code>. Sichtbarkeit <strong>Public</strong> (für kostenloses GitHub Pages). Kein README nötig. Create repository.</li>
+<li>Im leeren Repository auf „uploading an existing file“ klicken (oder Add file → Upload files).</li>
+<li><strong>Alle Dateien aus dem entpackten Ordner</strong> hochladen, nicht den ZIP-Ordner selbst. Wichtig: <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>logic.js</code>, <code>manifest.webmanifest</code>, <code>sw.js</code>, beide PNG-Icons und <code>ANLEITUNG.html</code> müssen direkt im Stammverzeichnis liegen. <code>ANLEITUNG.md</code>, <code>tests/</code> und <code>package.json</code> sind optional und nur für Entwickler. <code>.nojekyll</code> ist optional; wenn der Explorer sie nicht anzeigt, ist das hier kein Problem.</li>
+<li>„Commit changes“ anklicken. Unter Settings → Pages → Build and deployment → Source: Deploy from a branch. Branch: main, Folder: / (root). Save.</li>
+<li>Warten, bis GitHub den Link anzeigt (ggf. Seite aktualisieren). Er lautet normalerweise <code>https://DEIN-GITHUB-NAME.github.io/earn-your-scroll/</code>.</li>
+<li>Link im Browser öffnen und „Kamera &amp; Workout starten“ drücken; Zugriff erlauben. Die erste Modellinitialisierung benötigt Internet. HTTPS ist für Kamera und PWA erforderlich.</li>
+</ol>
+<p>Das Repository und die Website sind öffentlich. Es befinden sich keine Trainingsergebnisse oder Videos im Repository. Keine geheimen Daten oder Tokens hochladen.</p>
+<h2>2. iPhone: Web-App auf den Home-Bildschirm</h2>
+<ol>
+<li>Den Link in Safari öffnen.</li>
+<li>Teilen → „Zum Home-Bildschirm hinzufügen“ → ggf. „Als Web-App öffnen“ aktivieren → Hinzufügen.</li>
+<li>Vom Home-Bildschirm starten. Bei Kameranutzung „Erlauben“ auswählen.</li>
+</ol>
+<p><strong>Wichtig bei der Umleitung:</strong> Die Aktion „URLs öffnen“ kann auf dem iPhone statt der installierten PWA Safari öffnen. Safari und die Standalone-PWA können getrennte lokale Speicher haben. Deshalb zunächst das Workout immer über dieselbe Safari-Ansicht starten, die der Kurzbefehl öffnet, oder bei Verwendung der Home-Bildschirm-App konsequent dort trainieren und dort den Freigabe-Knopf verwenden. Der externe Freigabestatus funktioniert unabhängig von den beiden lokalen Browser-Speichern.</p>
+<h2>3. So arbeitet die iOS-Umleitung</h2>
+<p>Die App speichert Wiederholungen und Erfolgsserie lokal. Kurzbefehle können diesen Browserspeicher nicht direkt lesen. Der Button „Heute freigeben“ erscheint erst, wenn alle Ziele erreicht sind. Er startet über Apples URL-Schema den Kurzbefehl <code>EYS Freigabe</code> und übergibt das <strong>lokale Datum</strong>, z. B. <code>2026-12-18</code>. Der Kurzbefehl speichert dieses Datum als Textdatei in iCloud Drive/Shortcuts. Ein zweiter Kurzbefehl vergleicht beim Öffnen einer der drei Apps diese Datei mit dem heutigen lokalen Datum. Am nächsten Tag ist der gespeicherte Wert automatisch ungültig.</p>
+<p>Die Statusdatei enthält nur ein Datum; keine Kamera- oder Bewegungsdaten. iCloud Drive ist in der kostenlosen iCloud-Stufe nutzbar. Es ist kein bezahlter Dienst oder API-Schlüssel erforderlich.</p>
+<p>Die deutschen Aktionsnamen können je nach iOS-Version leicht abweichen; englische Suchbegriffe stehen in Klammern.</p>
+<h3>A. Datei initialisieren (einmalig)</h3>
+<ul>
+<li>Prüfe in der Dateien-App, ob iCloud Drive aktiv ist und der Ordner <code>Shortcuts</code> (ggf. „Kurzbefehle“) existiert. Falls nicht, lege ihn an.</li>
+<li>Öffne die App Kurzbefehle → Kurzbefehle → +.</li>
+<li>Füge „Text“ hinzu und schreibe exakt <code>2000-01-01</code>.</li>
+<li>Füge „Name festlegen“ (Set Name) hinzu, Eingabe: Text, Name: <code>eys-status.txt</code>.</li>
+<li>Füge „Datei sichern“ (Save File) hinzu. Eingabe: Ergebnis von „Name festlegen“. Ziel: iCloud Drive → Shortcuts. „Nach Speicherort fragen“ ausschalten, „Überschreiben, falls Datei vorhanden“ einschalten. Falls die Aktion ein Unterpfad-Feld anbietet, setze <code>eys-status.txt</code> und verwende den Ordner Shortcuts als Basis.</li>
+<li>Einmal über ▶ ausführen und nötige Zugriffsfragen erlauben. In Dateien prüfen, dass <code>iCloud Drive/Shortcuts/eys-status.txt</code> existiert und nur 2000-01-01 enthält. Diesen Initialisierungs-Kurzbefehl kannst du danach löschen.</li>
+</ul>
+<h3>B. Kurzbefehl <code>EYS Freigabe</code></h3>
+<ol>
+<li>Neuer Kurzbefehl, exakt <strong>EYS Freigabe</strong> nennen (ohne Anführungszeichen).</li>
+<li>„Aktuelles Datum“ (Current Date) hinzufügen.</li>
+<li>„Datum formatieren“ (Format Date), Eingabe aktuelles Datum, Datumsformat „Benutzerdefiniert“, Format exakt <code>yyyy-MM-dd</code> (kleines yyyy, großes MM, kleines dd). Zeitformat „Keine“, falls separat angezeigt. Verwende den gregorianischen Kalender, falls auswählbar.</li>
+<li>Aktion „Wenn“ (If): Eingabe <strong>Kurzbefehle-Eingabe</strong> (Shortcut Input, über Variablenauswahl; ggf. im Kurzbefehleditor die Eingabe aus anderen Apps zulassen), Bedingung „ist“ (is), Wert <strong>Formatiertes Datum</strong> (magische Variable aus Schritt 3, nicht den Namen hineintippen).</li>
+<li>Innerhalb des Wenn-Zweigs:</li>
+</ol>
+<p>   - „Text“ mit der magischen Variable <strong>Formatiertes Datum</strong> als einzigem Inhalt.</p>
+<p>   - „Name festlegen“: Eingabe Text, Name <code>eys-status.txt</code>.</p>
+<p>   - „Datei sichern“: Ergebnis von „Name festlegen“, Ordner iCloud Drive/Shortcuts, Nach Speicherort fragen aus, Überschreiben an. Ziel muss dieselbe Datei wie A sein.</p>
+<p>   - „Mitteilung anzeigen“: „Heute freigegeben!“</p>
+<ol>
+<li>Im „Sonst“-Zweig: „Mitteilung anzeigen“ mit „Ungültiges Datum – bitte Workout in Earn Your Scroll abschließen.“</li>
+<li>Fertig. Der Kurzbefehl wird normalerweise nur durch den Freigabe-Button aufgerufen. Er ist bewusst nicht manipulationssicher: Er prüft lediglich das Datum, nicht die Kameradaten.</li>
+</ol>
+<p>Schema:</p>
+<pre>
+Aktuelles Datum → Datum formatieren (yyyy-MM-dd)
+
+Wenn Kurzbefehle-Eingabe ist Formatiertes Datum
+
+  Text [Formatiertes Datum]
+
+  Name festlegen: eys-status.txt
+
+  Datei sichern in iCloud Drive/Shortcuts (überschreiben)
+
+  Mitteilung anzeigen: Heute freigegeben!
+
+Sonst
+
+  Mitteilung anzeigen: Ungültiges Datum
+
+Ende Wenn
+
+</pre>
+<h3>C. Kurzbefehl <code>EYS Kontrolle</code></h3>
+<ol>
+<li>Neuen Kurzbefehl mit Namen <strong>EYS Kontrolle</strong> anlegen.</li>
+<li>„Aktuelles Datum“ → „Datum formatieren“ mit benutzerdefiniertem Format <code>yyyy-MM-dd</code>, exakt wie B.</li>
+<li>„Datei aus Ordner abrufen“ (Get File from Folder): Ordner iCloud Drive/Shortcuts, Dateipfad <code>eys-status.txt</code>. Option „Fehler, wenn nicht gefunden“ ausschalten, sofern verfügbar.</li>
+<li>„Wenn“: Ergebnis der Datei-Aktion „hat einen Wert“ (has any value). Im Wenn-Zweig:</li>
+</ol>
+<p>   - „Text aus Eingabe abrufen“ (Get Text from Input) mit der Datei als Eingabe.</p>
+<p>   - Innere „Wenn“-Aktion: Text aus Eingabe „ist“ Formatiertes Datum (magische Variable aus Schritt 2).</p>
+<p>   - Innerhalb dieses inneren Wenn-Zweigs: „Diesen Kurzbefehl stoppen“ (Stop This Shortcut). Dann passiert nichts und die gerade geöffnete App bleibt offen.</p>
+<p>   - Den Sonst-Zweig leer lassen, Ende Wenn.</p>
+<ol>
+<li>Äußeren Wenn-Zweig schließen. Dahinter (außerhalb beider Wenn-Blöcke) Aktion „URL“ mit deinem echten GitHub-Pages-Link.</li>
+<li>„URLs öffnen“ (Open URLs) mit der URL als Eingabe. Speichern.</li>
+</ol>
+<p>Schema:</p>
+<pre>
+Aktuelles Datum → Datum formatieren (yyyy-MM-dd)
+
+Datei aus Ordner abrufen: Shortcuts / eys-status.txt
+
+Wenn Datei hat einen Wert
+
+  Text aus Eingabe abrufen: Datei
+
+  Wenn Text ist Formatiertes Datum
+
+    Diesen Kurzbefehl stoppen
+
+  Ende Wenn
+
+Ende Wenn
+
+URL: https://DEIN-GITHUB-NAME.github.io/earn-your-scroll/
+
+URLs öffnen
+
+</pre>
+<p>Wenn iOS die Option zum Überspringen fehlender Dateien nicht anbietet, muss die Datei aus A bestehen bleiben. Bei iCloud-/Dateifehlern kann die Automation abbrechen, ohne umzuleiten; das ist kein Sicherheitsmechanismus.</p>
+<h3>D. Automatische Umleitung für exakt drei Apps</h3>
+<ol>
+<li>In „Kurzbefehle“ unten auf „Automation“ → + → „App“.</li>
+<li>Bei „App auswählen“ <strong>WhatsApp</strong>, <strong>Instagram</strong> und <strong>Snapchat</strong> markieren. Falls Mehrfachauswahl nicht angeboten wird, erstelle je App eine Automation.</li>
+<li>Nur „Wird geöffnet“ aktivieren, nicht „Wird geschlossen“.</li>
+<li>„Sofort ausführen“ auswählen (bei älteren iOS-Versionen „Vor Ausführen bestätigen“ ausschalten). Optional „Bei Ausführung benachrichtigen“ ausschalten.</li>
+<li>Weiter → bestehenden Kurzbefehl <strong>EYS Kontrolle</strong> auswählen. Wenn nur ein leerer Editor angeboten wird: Aktion „Kurzbefehl ausführen“ hinzufügen und EYS Kontrolle auswählen.</li>
+<li>Fertig. Andere Apps sind nicht in diesem Trigger enthalten und bleiben unberührt.</li>
+</ol>
+<h3>E. Test auf deinem iPhone</h3>
+<ul>
+<li>Solange in der Statusdatei 2000-01-01 steht, öffne Instagram, WhatsApp und Snapchat einzeln. Jede sollte nach kurzem Öffnen zur Trainingsseite wechseln.</li>
+<li>Öffne die Trainingsseite, starte die Kamera und beende alle drei Übungen. Tippe auf „Heute freigeben“. Erlaube ggf. das Öffnen des Kurzbefehls.</li>
+<li>Prüfe die Mitteilung und die Statusdatei: Sie soll das tatsächliche heutige Datum enthalten. Wenn die Freigabe nicht übernommen wird, prüfe die Dateiendung, den Speicherordner, das Datumsformat und den Kurzbefehl-Namen.</li>
+<li>Öffne die drei Apps erneut. Sie sollen jetzt offen bleiben. Öffne auch eine andere App, etwa Karten: keine Umleitung.</li>
+<li>Für einen Test der erneuten Umleitung kannst du die Initialisierung aus A wiederholen (setzt nur die Kurzbefehle-Freigabe zurück, nicht die Workout-Historie). Anschließend kannst du den Freigabe-Knopf bei bereits erledigtem heutigem Workout erneut verwenden.</li>
+<li>Am nächsten Kalendertag startet die PWA mit 0/20, 0/10, 0/60, ihre Historie bleibt. Der alte Freigabestatus ist dann ungültig. Kein zeitgesteuerter Hintergrund-Reset nötig.</li>
+<li>Deaktivieren: Kurzbefehle → Automation → die App-Automation ausschalten. Du kannst sie jederzeit wieder aktivieren.</li>
+</ul>
+<h2>4. Workout richtig filmen</h2>
+<ul>
+<li>Stelle das Handy stabil auf, seitlich zum Körper, sodass Schultern, Hüfte, Knie und Füße gleichzeitig erkennbar sind. Für Liegestütze und Plank müssen auch Arme und Hände zu sehen sein.</li>
+<li>Gute Beleuchtung, möglichst keine weiteren Personen im Bild. Querformat kann beim Filmen helfen.</li>
+<li>Sit-ups: Rücken tief, Knie gebeugt, aufrichten und wieder ablegen. Ein kompletter Zyklus zählt.</li>
+<li>Liegestütze: Arme zunächst strecken, kontrolliert absenken und wieder hochdrücken; ein kompletter Zyklus zählt.</li>
+<li>Plank: Unterarmstütz, Ellenbogen unter Schultern, Körper gerade. Bei einer ungültigen Haltung oder Erkennungslücke pausiert der Timer. Die bereits gezählten Sekunden bleiben für den heutigen Tag gespeichert; insgesamt sind 60 Sekunden nötig.</li>
+<li>Die Übungen laufen der Reihe nach. Die Kamera geht nach dem Workout automatisch aus. Bereits gezählte Wiederholungen bleiben bei einer Unterbrechung für den heutigen Tag gespeichert.</li>
+<li>Die Erkennung ist eine 2D-Heuristik, keine medizinische oder sportwissenschaftliche Technikbewertung. Kamerawinkel, Kleidung und Beleuchtung beeinflussen das Ergebnis; bei Fehlzählungen Position anpassen. Keine schmerzhaften Bewegungen erzwingen.</li>
+</ul>
+<h2>5. Technische Hinweise und Grenzen</h2>
+<ul>
+<li>Kein Login, kein Backend, keine Abokosten. Kamera-Frames werden nicht aufgenommen oder übertragen. Beim Modellstart lädt der Browser Programmdateien von jsDelivr und das Modell von Google; diese Anbieter erhalten normale HTTP-Verbindungsdaten (z. B. IP). Nur die statische Oberfläche ist offline verfügbar; Kameramodell benötigt beim ersten Start und ggf. später eine Internetverbindung.</li>
+<li>Die PWA speichert Fortschritt und Datums-Historie im lokalen Browserspeicher. Löschen von Website-Daten entfernt diese Historie. Windows/iPhone und Safari/Home-Bildschirm-Speicher synchronisieren nicht.</li>
+<li>Der Button „Heute freigeben“ ist wegen iOS-Browserregeln ein notwendiger Benutzerschritt. Keine Garantie, dass iOS eine Weiterleitung automatisch ohne Rückfrage zulässt. Wenn die PWA URL-Schemata blockiert, verwende Safari für das Workout und tippe dort erneut.</li>
+<li>iOS-Kurzbefehle verhindern nicht das tatsächliche Öffnen von Apps. Eine App kann kurz sichtbar sein; die Automation kann verspätet laufen, deaktiviert werden oder fehlschlagen. Benachrichtigungen, Webversionen, Rückwechsel per App-Umschalter etc. können die Umleitung umgehen. Eine echte Sperre ist mit einer kostenlosen reinen PWA nicht möglich. Alle anderen Apps bleiben unverändert.</li>
+<li>Keine der mitgelieferten Dateien enthält Zugangsdaten. Die Datumdatei ist nicht als Sicherheitsnachweis gedacht.</li>
+</ul>
+<h2>Quellen / Entwickler</h2>
+<ul>
+<li>Apple App-Installation: https://support.apple.com/de-de/guide/iphone/iphea86e5236/ios</li>
+<li>Apple URL-Schema: https://support.apple.com/guide/shortcuts/apd624386f42/ios</li>
+<li>Apple Automation: https://support.apple.com/de-de/guide/shortcuts/apd602971e63/ios</li>
+<li>GitHub Pages: https://docs.github.com/de/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site</li>
+<li>MediaPipe Pose Landmarker: https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js</li>
+</ul>
+<p>Optionaler Entwicklungs-Test mit Node.js (kein npm install): <code>npm test</code>.</p>
+<p>Lokales Testen mit Python: <code>python -m http.server 8000</code>, dann http://localhost:8000. Das iPhone benötigt für den regulären Betrieb den HTTPS-Link.</p>
+</main></body></html>
